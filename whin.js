@@ -54,7 +54,14 @@ module.exports = function (RED) {
                   const req = https.request(options, (res) => {	
                   res.setEncoding('utf8');  
                   res.on('data', (d) => {
-                    msg.payload = JSON.parse(d);     
+                    try {
+                        msg.payload = JSON.parse(d);
+                        }
+                    catch(e)
+                     {
+                     msg.payload = a;
+                     }  
+                    
                     node.send(msg);
                     })
                      })
